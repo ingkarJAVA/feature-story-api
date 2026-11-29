@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A broken golden crown">
+  <g stroke="#2F2620" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 44 L5 18 L19 30 L32 10 L45 30 L59 18 L56 44 Z" fill="#E6C56F"/>
+    <path d="M8 44 Q32 49 56 44 L55 54 Q32 59 9 54 Z" fill="#B97861"/>
+    <path d="M32 10 L28 25 L35 33 L30 46" fill="none"/>
+    <circle cx="18" cy="39" r="3.4" fill="#776A91" stroke-width="2"/>
+    <circle cx="46" cy="39" r="3.4" fill="#776A91" stroke-width="2"/>
+  </g>
+</svg>

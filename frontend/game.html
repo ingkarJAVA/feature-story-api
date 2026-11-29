@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Case File | Shrek: Who Killed the King?</title>
+  <meta name="description" content="Your case file in Shrek: Who Killed the King?">
+  <meta name="theme-color" content="#E9DDBF">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/favicon.svg">
+  <link rel="preload" href="assets/fonts/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body data-page="game" data-auth="required">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <div class="page-loading" id="page-loading" role="status">
+    <div class="page-loading__box">
+      <p><span class="spinner" aria-hidden="true"></span></p>
+      Checking your detective badge&hellip;
+    </div>
+  </div>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <div class="page-heading">
+        <p class="eyebrow">Case file no. 1</p>
+        <h1>Welcome, <span id="player-name">detective</span></h1>
+        <p>King Harold is dead and the investigation is yours. Pick up the story, check your notebook or study the suspects.</p>
+      </div>
+
+      <div class="game-grid">
+        <section class="note note--lavender badge-card" aria-labelledby="badge-title">
+          <h2 id="badge-title">Detective badge</h2>
+          <dl class="label-list">
+            <div><dt>Username</dt><dd id="badge-username"></dd></div>
+            <div><dt>Email</dt><dd id="badge-email"></dd></div>
+            <div><dt>Rank</dt><dd id="badge-role"></dd></div>
+            <div><dt>Joined</dt><dd id="badge-since"></dd></div>
+          </dl>
+          <button class="btn btn--paper" type="button" id="logout-btn"><span class="btn__label">Sign out</span></button>
+        </section>
+
+        <section class="note note--dashed game-slot" aria-labelledby="slot-title">
+          <h2 id="slot-title">The investigation</h2>
+          <div id="game-root">
+            <p class="game-slot__hint">Opening your case file&hellip;</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/page.js"></script>
+  <script defer src="js/game-core.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>

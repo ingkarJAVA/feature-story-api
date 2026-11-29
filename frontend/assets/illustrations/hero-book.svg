@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" role="img" aria-label="An open storybook. A moonlit castle with a broken crown on the left page, a swamp with muddy footprints on the right page, and a magnifying glass resting on top.">
+  <defs>
+    <filter id="rough" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4"/>
+    </filter>
+    <clipPath id="clipL"><path d="M52 132 Q190 104 332 144 L332 404 Q190 372 52 398 Z"/></clipPath>
+    <clipPath id="clipR"><path d="M348 144 Q490 104 628 132 L628 398 Q490 372 348 404 Z"/></clipPath>
+    <clipPath id="lens"><circle cx="548" cy="322" r="54"/></clipPath>
+    <linearGradient id="gutterL" x1="0" x2="1"><stop offset=".72" stop-color="#2F2620" stop-opacity="0"/><stop offset="1" stop-color="#2F2620" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="gutterR" x1="1" x2="0"><stop offset=".72" stop-color="#2F2620" stop-opacity="0"/><stop offset="1" stop-color="#2F2620" stop-opacity=".28"/></linearGradient>
+    <g id="print">
+      <path d="M0 0 C-15 -4 -17 -30 -9 -45 C-3 -55 12 -55 16 -42 C22 -28 15 -4 0 0 Z"/>
+      <path d="M-8 9 C-10 16 -8 25 0 27 C8 27 12 17 8 9 C4 5 -4 5 -8 9 Z"/>
+    </g>
+  </defs>
+
+  <g filter="url(#rough)" stroke="#2F2620" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="340" cy="438" rx="300" ry="19" fill="#2F2620" opacity=".16" stroke="none"/>
+
+    <!-- cloth cover -->
+    <path d="M28 112 Q340 68 652 112 L666 408 Q340 452 14 408 Z" fill="#78966A" stroke-width="4"/>
+    <path d="M44 124 Q340 82 636 124 L648 396 Q340 438 32 396 Z" fill="none" stroke="#B7C98B" stroke-width="2.5" stroke-dasharray="9 8"/>
+
+    <!-- page stacks -->
+    <path d="M46 138 Q190 108 334 150 L334 412 Q190 380 46 406 Z" fill="#E1D2AC" stroke-width="3"/>
+    <path d="M634 138 Q490 108 346 150 L346 412 Q490 380 634 406 Z" fill="#E1D2AC" stroke-width="3"/>
+    <path d="M49 135 Q190 106 333 147 M49 402 Q190 376 333 408 M631 135 Q490 106 347 147 M631 402 Q490 376 347 408" fill="none" stroke-width="1.5" opacity=".5"/>
+
+    <!-- LEFT PAGE: moonlit castle -->
+    <path d="M52 132 Q190 104 332 144 L332 404 Q190 372 52 398 Z" fill="#776A91" stroke-width="3"/>
+    <g clip-path="url(#clipL)" stroke-width="2.5">
+      <path d="M96 168 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z M286 168 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z M208 208 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M280 236 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#E6C56F" stroke-width="1.5"/>
+      <path d="M128 164 A28 28 0 1 0 142 214 A22 22 0 1 1 128 164 Z" fill="#E6C56F"/>
+      <!-- broken crown -->
+      <g transform="translate(236 168) rotate(-14) scale(.72)">
+        <path d="M-26 20 L-30 -8 L-14 3 L0 -18 L14 3 L30 -8 L26 20 Z" fill="#E6C56F"/>
+        <path d="M-26 20 Q0 25 26 20 L25 29 Q0 34 -25 29 Z" fill="#B97861"/>
+        <path d="M0 -18 L-4 -4 L3 4 L-3 20" fill="none" stroke-width="2.5"/>
+        <circle cx="-14" cy="14" r="3.4" fill="#776A91" stroke-width="1.8"/><circle cx="14" cy="14" r="3.4" fill="#776A91" stroke-width="1.8"/>
+      </g>
+      <!-- castle -->
+      <rect x="108" y="278" width="134" height="84" fill="#5A4F73"/>
+      <path d="M108 278 v-9 h12 v9 h12 v-9 h12 v9 h12 v-9 h12 v9 h12 v-9 h12 v9 h12 v-9 h12 v9" fill="#5A4F73"/>
+      <rect x="86" y="236" width="38" height="126" fill="#5A4F73"/>
+      <path d="M80 238 L105 194 L130 238 Z" fill="#B97861"/>

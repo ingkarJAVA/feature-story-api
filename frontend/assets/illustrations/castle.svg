@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" role="img" aria-label="A little fairy-tale castle">
+  <defs>
+    <filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+  </defs>
+  <g filter="url(#r)" stroke="#2F2620" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M6 128 Q80 118 154 128" fill="none" opacity=".5"/>
+    <rect x="42" y="66" width="76" height="60" fill="#B7C98B"/>
+    <path d="M42 66 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h8 v8" fill="#B7C98B"/>
+    <rect x="22" y="48" width="30" height="78" fill="#B7C98B"/>
+    <path d="M16 50 L37 14 L58 50 Z" fill="#776A91"/>
+    <rect x="108" y="56" width="30" height="70" fill="#B7C98B"/>
+    <path d="M102 58 L123 26 L144 58 Z" fill="#776A91"/>
+    <rect x="64" y="36" width="34" height="34" fill="#B7C98B"/>
+    <path d="M58 38 L81 6 L104 38 Z" fill="#B97861"/>
+    <path d="M81 6 V-2 M81 -2 l14 4 -14 4" fill="#E6C56F" stroke-width="2" transform="translate(0 4)"/>
+    <path d="M73 56 h8 v11 h-8z M32 70 h8 v12 h-8z M118 78 h8 v12 h-8z" fill="#E6C56F" stroke-width="2"/>
+    <path d="M71 126 V108 Q80 96 89 108 V126 Z" fill="#776A91"/>
+  </g>
+</svg>
