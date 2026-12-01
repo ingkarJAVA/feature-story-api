@@ -289,3 +289,9 @@ The test suite covers:
 - Player progress and endings
 
 **Test results: 208 passed, 0 failed.**
+
+
+`python -m uvicorn app.main:app --reload`
+
+`cd C:\oneChoiceAway\frontend
+python -m http.server 5500`
