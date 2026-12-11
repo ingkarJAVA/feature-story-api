@@ -1,0 +1,218 @@
+/* =====================================================================
+   components.css  -  reusable pieces of the "Childhood Mystery Book"
+   design system: buttons, paper notes, stamps, badges, alerts, forms.
+   Requires style.css (for the variables).
+   ===================================================================== */
+
+/* ---------- Buttons ----------
+   <a class="btn">Primary (yellow)</a>
+   <button class="btn btn--secondary">Green</button>
+   <button class="btn btn--paper btn--sm">Paper, small</button>
+   <button class="btn btn--danger">Terracotta</button>
+   Sizes: btn--sm, (default), btn--lg                                    */
+.btn {
+  --btn-bg: var(--sun);
+  --btn-fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-a);
+  box-shadow: var(--shadow-sticker);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.btn:hover {
+  color: var(--btn-fg);
+  transform: translate(-1px, -2px) rotate(-1deg);
+  box-shadow: 6px 8px 0 rgba(47, 38, 32, 0.25);
+}
+.btn:active {
+  transform: translate(3px, 4px);
+  box-shadow: 1px 1px 0 rgba(47, 38, 32, 0.3);
+}
+.btn--secondary { --btn-bg: var(--leaf); }
+.btn--paper { --btn-bg: var(--paper-light); }
+.btn--danger { --btn-bg: var(--terracotta-deep); --btn-fg: var(--paper-light); }
+.btn--sm { min-height: 40px; padding: 0.3rem 1.05rem; font-size: 1.2rem; }
+.btn--lg { min-height: 60px; padding: 0.7rem 2.1rem; font-size: 1.75rem; }
+
+.btn[disabled],
+.btn.is-loading {
+  opacity: 0.8;
+  cursor: progress;
+  transform: none;
+  box-shadow: var(--shadow-sticker);
+}
+
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Paper note (the basic card) ----------
+   <section class="note"> ... </section>
+   Add .note--tilt-l / .note--tilt-r for a slightly crooked note,
+   .note--lavender for lavender washi tape, .note--notape for none.        */
+.note {
+  position: relative;
+  padding: clamp(1.4rem, 3.4vw, 2.2rem);
+  background: var(--paper-light);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-b);
+  box-shadow: var(--shadow-sticker), var(--shadow-soft);
+}
+.note::before {                       /* washi tape */
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 112px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(230, 197, 111, 0.85);
+  border-inline: 2px dashed rgba(47, 38, 32, 0.3);
+}
+.note--lavender::before { background: rgba(119, 106, 145, 0.6); transform: translateX(-50%) rotate(2.5deg); }
+
+.note--notape::before { display: none; }
+.note--tilt-l { transform: rotate(-1.2deg); }
+.note--tilt-r { transform: rotate(1.2deg); }
+.note--dashed {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+}
+.note--dashed::before { display: none; }
+.note--green { background: var(--tint-success); }
+.note--terracotta { background: var(--tint-error); }
+
+/* ---------- Stamp (a rubber stamp in the corner of a card) ---------- */
+.stamp {
+  display: inline-block;
+  padding: 0.15rem 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+  border: 3px double var(--terracotta-deep);
+  border-radius: 8px;
+  transform: rotate(4deg);
+  opacity: 0.9;
+}
+.stamp--green { color: var(--forest-deep); border-color: var(--forest-deep); }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.05rem 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--leaf);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+.badge--admin { background: var(--lavender); color: var(--paper-light); }
+.badge--high { background: var(--terracotta); color: var(--paper-light); }
+.badge--medium { background: var(--sun); }
+.badge--low { background: var(--leaf); }
+
+/* ---------- Alerts ----------
+   <div class="alert alert--error">...</div>  (error | success | info | warning) */
+.alert {
+  margin: 0 0 1.1rem;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--tint-info);
+  border: 2.5px solid var(--lavender-deep);
+  border-radius: var(--wobble-input);
+}
+.alert--error { background: var(--tint-error); border-color: var(--terracotta-deep); }
+.alert--success { background: var(--tint-success); border-color: var(--forest-deep); }
+.alert--info { background: var(--tint-info); border-color: var(--lavender-deep); }
+.alert--warning { background: #F7EBC6; border-color: #8A6A12; }
+.alert-region:empty { display: none; }
+.alert .btn { margin-top: 0.6rem; }
+
+/* ---------- Forms ---------- */
+.form { display: grid; gap: 1.1rem; }
+.field { display: grid; gap: 0.3rem; }
+.field label, label.field__label { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.02em; }
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--paper-light);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-input);
+}
+.input::placeholder { color: var(--ink-soft); opacity: 0.8; }
+.input:hover { background: #FBF5E4; }
+.input:focus { outline: 3px solid var(--lavender-deep); outline-offset: 2px; }
+.input[aria-invalid="true"] { border-color: var(--terracotta-deep); background: var(--tint-error); }
+.field__hint { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+.field__error { margin: 0; min-height: 1.2em; font-size: 0.95rem; font-weight: 600; color: var(--terracotta-deep); }
+.field__error:empty { min-height: 0; }
+
+.password-wrap { position: relative; }
+.password-wrap .input { padding-right: 5rem; }
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  min-height: 36px;
+  padding: 0.1rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--leaf);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.toggle-password:hover { background: var(--sun); }
+
+.checkbox { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.checkbox input { width: 22px; height: 22px; accent-color: var(--forest-deep); flex-shrink: 0; }
+
+/* ---------- Label list: "Victim ... King Harold" ---------- */
+.label-list { display: grid; gap: 0.6rem; margin: 0 0 1.2rem; }
+.label-list > div { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; padding-bottom: 0.5rem; border-bottom: 2px dotted rgba(47, 38, 32, 0.35); }
+.label-list dt { min-width: 5.5rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--terracotta-deep); }
+.label-list dd { margin: 0; word-break: break-word; }
+
+/* ---------- Cover (green book-cover panel) ---------- */
+.cover {
+  position: relative;
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  background: var(--forest);
+  border: 4px solid var(--ink);
+  border-radius: 18px 28px 16px 30px / 28px 16px 30px 18px;
+  box-shadow: var(--shadow-sticker), var(--shadow-soft);
+}
+.cover::after { content: ""; position: absolute; inset: 10px; border: 2.5px dashed var(--leaf); border-radius: inherit; pointer-events: none; }

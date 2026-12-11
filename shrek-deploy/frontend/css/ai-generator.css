@@ -1,0 +1,133 @@
+/* =====================================================================
+   ai-generator.css  -  ai-generator.html (AI Detective Stories).
+   Builds on style.css, components.css and game.css (clue-card,
+   suspect-card, badges, alerts ...), so it keeps the book look.
+   ===================================================================== */
+
+[hidden] { display: none !important; }
+
+.ai-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+  padding-bottom: 2rem;
+}
+.ai-layout > * { min-width: 0; }
+@media (max-width: 900px) { .ai-layout { grid-template-columns: 1fr; } }
+
+.ai-form-card h2 { font-size: 2rem; }
+.ai-form-card { position: sticky; top: 84px; }
+@media (max-width: 900px) { .ai-form-card { position: static; } }
+
+.ai-textarea { min-height: 120px; resize: vertical; line-height: 1.5; font-family: var(--font-body); }
+.ai-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ai-fieldset legend { padding: 0; margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 1.3rem; }
+
+/* Easy / Medium / Hard as three paper tabs */
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.segmented__option { position: relative; cursor: pointer; }
+.segmented__option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.segmented__option span {
+  display: block;
+  padding: 0.5rem 0.4rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  background: var(--paper-light);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-input);
+  box-shadow: 2px 3px 0 rgba(47, 38, 32, 0.25);
+  transition: background 0.12s ease;
+}
+.segmented__option:hover span { background: #FBF5E4; }
+.segmented__option input:checked + span { background: var(--sun); box-shadow: none; transform: translate(1px, 2px); }
+.segmented__option input:focus-visible + span { outline: 3px solid var(--lavender-deep); outline-offset: 3px; }
+.segmented__option input:disabled + span { opacity: 0.6; cursor: not-allowed; }
+
+/* loading + empty */
+.ai-loading { display: grid; justify-items: center; gap: 0.5rem; padding: 2.2rem 1.4rem; text-align: center; }
+.ai-loading .spinner { width: 34px; height: 34px; }
+.ai-loading p { margin: 0; font-family: var(--font-display); font-size: 1.5rem; }
+.ai-loading .field__hint { font-family: var(--font-body); font-size: 0.95rem; }
+.ai-empty { display: grid; justify-items: center; gap: 0.6rem; padding: 2.2rem 1.4rem; text-align: center; color: var(--ink-soft); }
+.ai-empty p { margin: 0; }
+
+/* the story */
+#story-view { display: grid; gap: 1.6rem; }
+#story-view:empty { display: none; }
+.ai-story__head { display: grid; gap: 0.3rem; }
+.ai-story__head .eyebrow { margin: 0; }
+.ai-story__title { margin: 0; font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.ai-story__title:focus { outline: none; }
+.ai-story__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin-top: 0.3rem; }
+.ai-story__date { color: var(--ink-soft); font-size: 0.95rem; }
+.ai-story__intro { margin: 0; font-size: 1.2rem; line-height: 1.75; }
+.ai-victim h3 { margin-bottom: 0.2em; }
+.ai-victim p:last-child { margin: 0; }
+.ai-section h3 { margin-bottom: 0.7rem; }
+.ai-section .suspect-card { padding-top: 1.2rem; }
+.ai-section .suspect-card__name { margin-top: 0; font-size: 1.7rem; }
+
+.ai-reveal { display: grid; gap: 0.7rem; justify-items: start; }
+.ai-reveal h3 { margin: 0; }
+.ai-reveal p { margin: 0; }
+.ai-reveal .alert-region { width: 100%; }
+
+.ai-solution { display: grid; gap: 1.2rem; }
+.ai-solution__card { padding-top: clamp(1.8rem, 4vw, 2.4rem); }
+.ai-solution__card .stamp { position: absolute; top: 1rem; right: 1.2rem; }
+.ai-solution__card h3 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 0.3em; }
+.ai-solution__card p:last-child, .ai-ending p:last-child { margin: 0; }
+.ai-ending .eyebrow { margin-bottom: 0.2rem; }
+
+/* my stories */
+.ai-history { padding-bottom: 2rem; }
+.ai-history h2 { font-size: 2.2rem; }
+.ai-list__empty { color: var(--ink-soft); }
+.story-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.story-item {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper-light);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-b);
+  box-shadow: var(--shadow-sticker);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.story-item:hover:not(:disabled) { background: var(--sun); transform: translate(-1px, -2px); }
+.story-item.is-current { background: var(--leaf); }
+.story-item:disabled { opacity: 0.6; cursor: progress; }
+.story-item__title { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.15; }
+.story-item__meta { font-size: 0.9rem; color: var(--ink-soft); }
+.story-item__prompt {
+  font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- play button on a story ---------- */
+.ai-playbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.ai-playbar h3 { margin-bottom: 0.15em; }
+.ai-playbar p { margin: 0; }
+
+/* ---------- ai-play.html ---------- */
+.ai-case { padding-top: 1.2rem; }
+.ai-case summary { cursor: pointer; font-family: var(--font-display); font-size: 1.5rem; }
+.ai-case summary:focus-visible { outline: 3px solid var(--lavender-deep); outline-offset: 3px; }
+.ai-case[open] summary { margin-bottom: 0.6rem; }
+.ai-case p:last-child { margin-bottom: 0; }
+.choice-btn--search { background: var(--leaf); }
+.choice-btn--search:disabled { background: transparent; border-style: dashed; box-shadow: none; }
+.choice-btn--search .choice-btn__arrow { font-size: 1.2rem; }

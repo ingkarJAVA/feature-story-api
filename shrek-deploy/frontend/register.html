@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | Shrek: Who Killed the King?</title>
+  <meta name="description" content="Create an account to start your investigation in Shrek: Who Killed the King?">
+  <meta name="theme-color" content="#E9DDBF">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/favicon.svg">
+  <link rel="preload" href="assets/fonts/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="register" data-auth="guest-only">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript>
+      <div class="container section"><p class="alert alert--error">Registration needs JavaScript. Please turn it on in your browser and reload the page.</p></div>
+    </noscript>
+
+    <div class="container auth-layout">
+      <aside class="auth-cover">
+        <img class="doodle doodle--star" src="assets/illustrations/star.svg" alt="" aria-hidden="true">
+        <img class="doodle doodle--star-2" src="assets/illustrations/star.svg" alt="" aria-hidden="true">
+        <div class="auth-cover__inner">
+          <img class="auth-cover__art" src="assets/illustrations/crown-broken.svg" alt="">
+          <div class="auth-cover__note">
+            <h2>Join the investigation</h2>
+            <p>Every detective needs a badge. Make an account and Far Far Away will open its doors to you.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="note auth-card" id="auth-card" aria-labelledby="register-title">
+        <span class="stamp" aria-hidden="true">New detective</span>
+        <h1 id="register-title">Create an account</h1>
+        <p class="auth-card__intro">It takes a few seconds. We only need these three things.</p>
+
+        <div id="form-alert" class="alert-region" aria-live="polite"></div>
+
+        <form id="register-form" class="form" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" autocapitalize="none"
+                   spellcheck="false" maxlength="254" required aria-describedby="email-error">
+            <p class="field__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <input class="input" id="username" name="username" type="text" autocomplete="username" autocapitalize="none"
+                   spellcheck="false" minlength="3" maxlength="30" required aria-describedby="username-hint username-error">
+            <p class="field__hint" id="username-hint">3 to 30 characters: letters, numbers, _ . and -</p>
+            <p class="field__error" id="username-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="new-password"
+                     minlength="8" maxlength="128" required aria-describedby="password-hint password-error">
+              <button class="toggle-password" type="button" aria-controls="password" aria-label="Show password">Show</button>
+            </div>
+            <p class="field__hint" id="password-hint">At least 8 characters.</p>
+            <p class="field__error" id="password-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="confirm">Confirm password</label>
+            <div class="password-wrap">
+              <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password"
+                     maxlength="128" required aria-describedby="confirm-error">
+              <button class="toggle-password" type="button" aria-controls="confirm" aria-label="Show password">Show</button>
+            </div>
+            <p class="field__error" id="confirm-error" aria-live="polite"></p>
+          </div>
+
+          <button class="btn btn--lg" type="submit" id="submit-btn"><span class="btn__label">Create my account</span></button>
+        </form>
+
+        <p class="auth-card__alt">Already have an account? <a href="login.html">Sign in</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/page.js"></script>
+  <script defer src="js/register.js"></script>
+</body>
+</html>

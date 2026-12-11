@@ -5,6 +5,7 @@ from app.routers.story import router as story_router
 from app.routers.investigation import router as investigation_router
 from app.routers.progress import router as progress_router
 
+from app.routers.login import router as login_router
 
 app = FastAPI(
     title="Shrek: Who Killed the King?",
@@ -12,6 +13,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.include_router(login_router)
 
 # Register all application routers.
 app.include_router(story_router)

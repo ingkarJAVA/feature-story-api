@@ -1,11 +1,4 @@
-"""Database models for the Investigation module (Student 2).
-
-Tables:
-    suspects          - the people who can be accused
-    clues             - evidence found in scenes (FK -> scenes.id)
-    discovered_clues  - which clue was found in which game session
-                        (FK -> game_sessions.id and clues.id)
-"""
+"""Database models for the Investigation module (Student 2)."""
 from datetime import datetime
 from typing import List, Optional
 
@@ -25,10 +18,9 @@ class Suspect(Base):
     description: Mapped[str] = mapped_column(String(500), nullable=False)
     motive: Mapped[str] = mapped_column(String(300), nullable=False)
     alibi: Mapped[str] = mapped_column(String(300), nullable=False)
-    # Never returned by the public API (see SuspectOut).
     is_guilty: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
 
-    # One suspect can be linked to many clues (optional link).
+    # One suspect can be linked to many clues
     clues: Mapped[List["Clue"]] = relationship(
         back_populates="suspect", passive_deletes=True
     )
@@ -46,8 +38,7 @@ class Clue(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str] = mapped_column(String(600), nullable=False)
     location: Mapped[str] = mapped_column(String(100), nullable=False)
-    # A Scene can have many Clues. (Student 1's Scene model gets a `clues`
-    # attribute automatically through the backref below.)
+    # A Scene can have many Clues
     related_scene_id: Mapped[str] = mapped_column(
         ForeignKey("scenes.id"), nullable=False, index=True
     )

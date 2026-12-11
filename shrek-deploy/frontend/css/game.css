@@ -1,0 +1,147 @@
+/* =====================================================================
+   game.css  -  game.html (dashboard), story.html, investigation.html,
+   suspects.html.  Uses only the tokens and components of style.css /
+   components.css, so the pages keep the "Childhood Mystery Book" look.
+   ===================================================================== */
+
+.game-area { display: grid; gap: clamp(1.4rem, 3vw, 2rem); padding-bottom: 2rem; }
+.game-area > * { min-width: 0; }
+
+.loading-note { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-family: var(--font-display); font-size: 1.4rem; }
+
+/* ---------- Dashboard (game.html) ---------- */
+.game-story { margin: 0 0 1.2rem; font-size: 1.1rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; margin: 0 0 1.4rem; }
+.stat { padding: 0.7rem 0.9rem; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--wobble-input); }
+.stat dt { font-family: var(--font-display); font-size: 1.1rem; color: var(--terracotta-deep); }
+.stat dd { margin: 0; word-break: break-word; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 0.9rem 1.1rem; align-items: center; margin-bottom: 1.4rem; }
+.game-manage { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; padding-top: 1.1rem; border-top: 2px dashed rgba(47, 38, 32, 0.35); }
+.inline-form { display: grid; gap: 0.3rem; flex: 1 1 260px; max-width: 420px; }
+.inline-form__label { font-family: var(--font-display); font-size: 1.2rem; }
+.inline-form__row { display: flex; gap: 0.6rem; }
+.inline-form__row .input { min-width: 0; }
+
+/* ---------- Story (story.html) ---------- */
+.progress-strip { display: flex; flex-wrap: wrap; gap: 0.5rem 0.7rem; }
+.progress-strip__item {
+  padding: 0.15rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  background: var(--paper-light);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+}
+.story-scene { padding-top: clamp(1.8rem, 4vw, 2.6rem); }
+.story-scene__title { font-size: clamp(2rem, 4.5vw, 3rem); }
+.story-scene__title:focus { outline: none; }
+.story-scene__text { margin: 0; font-size: 1.2rem; line-height: 1.75; }
+
+.story-clues h3, .story-choices h3 { margin-bottom: 0.7rem; }
+.clue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.1rem; }
+
+.clue-card {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--paper-light);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-b);
+  box-shadow: var(--shadow-sticker);
+}
+.clue-card--found { background: var(--tint-success); }
+.clue-card--locked { background: transparent; border-style: dashed; box-shadow: none; }
+.clue-card__top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.clue-card__icon { width: 40px; height: 40px; }
+.clue-card__title { margin: 0; font-size: 1.5rem; }
+.clue-card__text, .clue-card__place { margin: 0; font-size: 0.98rem; }
+.clue-card__place { font-style: italic; color: var(--ink-soft); }
+.clue-card .btn { justify-self: start; margin-top: 0.3rem; }
+
+/* choices: big paper buttons */
+.choice-list { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink);
+  background: var(--paper-light);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-b);
+  box-shadow: var(--shadow-sticker);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+.choice-btn:hover:not(:disabled) { background: var(--sun); transform: translate(-1px, -2px); box-shadow: 6px 8px 0 rgba(47, 38, 32, 0.25); }
+.choice-btn:active:not(:disabled) { transform: translate(3px, 4px); box-shadow: 1px 1px 0 rgba(47, 38, 32, 0.3); }
+.choice-btn:disabled { opacity: 0.65; cursor: progress; }
+.choice-btn.is-chosen { background: var(--leaf); opacity: 1; }
+.choice-btn__arrow { flex-shrink: 0; font-size: 1.3rem; color: var(--terracotta-deep); }
+
+.story-choices__hint { margin: 0 0 1rem; }
+.ending-holder { display: grid; gap: 0.6rem; justify-items: start; }
+.ending-card { width: 100%; padding-top: clamp(1.8rem, 4vw, 2.6rem); }
+.ending-card .stamp { position: absolute; top: 1.1rem; right: 1.3rem; }
+.ending-card h2:focus { outline: none; }
+.ending-card__text { font-size: 1.2rem; }
+.ending-card__accused { font-style: italic; }
+
+/* ---------- Investigation (investigation.html) ---------- */
+.notebook-summary h2 { margin-bottom: 0.2em; }
+.notebook-summary__count { margin-bottom: 0.5rem; font-family: var(--font-display); font-size: 1.4rem; }
+.meter { height: 20px; margin-bottom: 1rem; background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.meter__fill { height: 100%; background: var(--forest); border-right: 3px solid var(--ink); transition: width 0.4s ease; }
+.meter__fill[style*="width:0%"] { border-right: 0; }
+.notebook-summary__where { margin: 0; }
+
+.notebook__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin-bottom: 0.3rem; }
+.notebook__head h2 { margin: 0; }
+.notebook__hint { color: var(--ink-soft); }
+.filter-row { display: flex; align-items: center; gap: 0.6rem; }
+.filter-row label { font-family: var(--font-display); font-size: 1.25rem; }
+.input--select { width: auto; min-width: 12rem; }
+
+.accuse-board h2 { margin-bottom: 0.3em; }
+.accuse-board:focus { outline: none; }
+.accuse-board__locked { color: var(--terracotta-deep); font-weight: 600; }
+.accuse-form { display: grid; gap: 0.9rem; }
+.suspect-picker { display: grid; gap: 0.7rem; margin: 0; padding: 0; border: 0; }
+.suspect-pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.8rem;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-input);
+  cursor: pointer;
+}
+.suspect-pick input { grid-row: span 2; width: 22px; height: 22px; accent-color: var(--terracotta-deep); }
+.suspect-pick:has(input:checked) { background: var(--sun); }
+.suspect-pick:has(input:disabled) { opacity: 0.6; cursor: not-allowed; }
+.suspect-pick__name { font-family: var(--font-display); font-size: 1.4rem; }
+.suspect-pick__desc { font-size: 0.95rem; color: var(--ink-soft); }
+.accuse-form .btn { justify-self: start; }
+
+/* ---------- Suspects (suspects.html) ---------- */
+.suspect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.6rem 1.4rem; }
+.suspect-card { display: grid; align-content: start; gap: 0.4rem; padding-top: 2rem; }
+.suspect-card .stamp { position: absolute; top: 1rem; right: 1rem; }
+.suspect-card__portrait { width: 72px; height: 72px; padding: 0.4rem; background: var(--paper); border: 3px solid var(--ink); border-radius: 50%; }
+.suspect-card__name { margin: 0.3rem 0 0; font-size: 2rem; }
+.suspect-card__desc { margin: 0 0 0.4rem; }
+.suspect-card__note { margin: 0; font-style: italic; color: var(--terracotta-deep); }
+.suspect-card .btn { justify-self: start; margin-top: 0.4rem; }
+.suspect-card--detail { padding: 2.2rem clamp(1.4rem, 3vw, 2.4rem) 1.6rem; }
+.suspect-detail { display: grid; gap: 1.2rem; justify-items: start; }
+.suspect-detail .suspect-card { justify-self: stretch; }
+.suspects-foot { margin: 0.5rem 0 0; }

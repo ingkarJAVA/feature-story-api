@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friends | Shrek: Who Killed the King?</title>
+  <meta name="description" content="Find people, add friends and choose who can read your AI stories.">
+  <meta name="theme-color" content="#E9DDBF">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/favicon.svg">
+  <link rel="preload" href="assets/fonts/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/ai-generator.css">
+  <link rel="stylesheet" href="css/friends.css">
+</head>
+<body data-page="friends" data-auth="required">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <div class="page-loading" id="page-loading" role="status">
+    <div class="page-loading__box">
+      <p><span class="spinner" aria-hidden="true"></span></p>
+      Checking your detective badge&hellip;
+    </div>
+  </div>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <noscript><p class="alert alert--error">This page needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+      <div class="page-heading">
+        <p class="eyebrow">Detective partners</p>
+        <h1>Friends</h1>
+        <p>Find people by username, add them as friends and read the mysteries they generated.</p>
+      </div>
+      <div class="friends-layout">
+        <div class="friends-col">
+          <section class="note" aria-labelledby="find-title">
+            <h2 id="find-title">Find people</h2>
+            <form id="search-form" class="form" novalidate>
+              <div class="field">
+                <label for="search-q">Username</label>
+                <div class="inline-form__row">
+                  <input class="input" id="search-q" name="q" type="text" maxlength="30" autocomplete="off" placeholder="Type at least 2 letters&hellip;" aria-describedby="search-error">
+                  <button class="btn btn--sm" id="search-btn" type="submit"><span class="btn__label">Search</span></button>
+                </div>
+                <p class="field__error" id="search-error" aria-live="polite"></p>
+              </div>
+            </form>
+            <div id="search-alert" class="alert-region" aria-live="polite"></div>
+            <div id="search-results" aria-live="polite"></div>
+          </section>
+
+          <section class="note note--lavender" aria-labelledby="requests-title">
+            <h2 id="requests-title">Friend requests</h2>
+            <div id="requests-alert" class="alert-region" aria-live="polite"></div>
+            <div id="requests-box"></div>
+          </section>
+        </div>
+
+        <div class="friends-col">
+          <section class="note" aria-labelledby="friends-title">
+            <h2 id="friends-title">My friends</h2>
+            <div id="friends-alert" class="alert-region" aria-live="polite"></div>
+            <div id="friends-box"></div>
+          </section>
+
+          <section class="note note--dashed" aria-labelledby="privacy-title">
+            <h2 id="privacy-title">Privacy</h2>
+            <p>Friends can read the stories you generate. You decide: hide everything here, or hide single stories with the &ldquo;Private story&rdquo; switch on the <a href="ai-generator.html">AI Stories</a> page.</p>
+            <div id="privacy-alert" class="alert-region" aria-live="polite"></div>
+            <label class="checkbox" for="hide-all">
+              <input type="checkbox" id="hide-all" disabled>
+              <span>Hide all my stories from friends</span>
+            </label>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/page.js"></script>
+  <script defer src="js/friends.js"></script>
+</body>
+</html>
