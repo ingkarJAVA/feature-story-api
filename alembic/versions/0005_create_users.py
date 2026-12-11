@@ -1,11 +1,11 @@
-"""create users table
+"""create users table (registration, Assignment 7 - Student 1)
 
 Revision ID: 0005
 Revises: 0004
-Create Date: 2026-11-22
+Create Date: 2026-11-21
 
-TEMPORARY VERSION written by Student 2 so login can be tested.
-Student 1 owns the users table and its migration.
+Independent of the story tables. Student 3 will add game_sessions.user_id
+in their own later migration (down_revision = "0005").
 """
 from alembic import op
 import sqlalchemy as sa
@@ -21,20 +21,17 @@ def upgrade() -> None:
         "users",
         sa.Column("id", sa.Integer(), primary_key=True, autoincrement=True),
         sa.Column("email", sa.String(255), nullable=False),
-        sa.Column("username", sa.String(50), nullable=False),
+        sa.Column("username", sa.String(30), nullable=False),
         sa.Column("hashed_password", sa.String(255), nullable=False),
         sa.Column("role", sa.String(20), nullable=False, server_default="user"),
-        sa.Column("is_active", sa.Boolean(), nullable=False, server_default=sa.text("true")),
         sa.Column(
             "created_at", sa.DateTime(timezone=True),
-            nullable=False, server_default=sa.func.now(),
+            server_default=sa.func.now(), nullable=False,
         ),
+        sa.UniqueConstraint("email", name="uq_users_email"),
+        sa.UniqueConstraint("username", name="uq_users_username"),
     )
-    op.create_index("ix_users_email", "users", ["email"], unique=True)
-    op.create_index("ix_users_username", "users", ["username"], unique=True)
 
 
 def downgrade() -> None:
-    op.drop_index("ix_users_username", table_name="users")
-    op.drop_index("ix_users_email", table_name="users")
     op.drop_table("users")

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shrek: Who Killed the King? | A fairy-tale detective mystery</title>
+  <meta name="description" content="King Harold is dead in Far Far Away. Play as Shrek, explore the kingdom, collect clues and unmask the killer in this interactive fairy-tale detective story.">
+  <meta name="theme-color" content="#E9DDBF">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/favicon.svg">
+  <link rel="preload" href="assets/fonts/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript>
+      <div class="container section"><p class="alert alert--error">This game needs JavaScript. Please turn it on in your browser and reload the page.</p></div>
+    </noscript>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div id="flash" class="alert-region" aria-live="polite"></div>
+        <div class="hero__grid">
+          <div class="hero__text">
+            <p class="eyebrow">A fairy-tale detective mystery</p>
+            <h1 class="hero__title" id="hero-title">Shrek: <span class="hero__title-accent squiggle">Who Killed the King?</span></h1>
+            <p class="hero__lead">
+              The swamp was quiet until a messenger came pounding on the door. King Harold of Far Far Away
+              is dead, and somebody in that castle knows why. Grab your magnifying glass. Donkey is already talking.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--lg" id="start-btn" href="login.html?next=game.html&amp;reason=auth"><span class="btn__label">Start the Mystery</span></a>
+              <a class="btn btn--lg btn--paper" id="secondary-cta" href="register.html"><span class="btn__label">Create an account</span></a>
+            </div>
+            <p class="hero__note" id="hero-note">Sign in to open your own case file.</p>
+          </div>
+
+          <div class="hero__art">
+            <img class="hero__book" src="assets/illustrations/hero-book.svg" alt="An open storybook showing a moonlit castle with a broken crown on one page and a muddy swamp with footprints on the other, with a magnifying glass resting on top." width="680" height="480">
+            <img class="doodle doodle--star-a" src="assets/illustrations/star.svg" alt="" aria-hidden="true">
+            <img class="doodle doodle--star-b" src="assets/illustrations/star.svg" alt="" aria-hidden="true">
+            <img class="doodle doodle--star-c" src="assets/illustrations/star.svg" alt="" aria-hidden="true">
+            <img class="doodle doodle--leaf-a" src="assets/illustrations/leaf.svg" alt="" aria-hidden="true">
+            <img class="doodle doodle--leaf-b" src="assets/illustrations/leaf.svg" alt="" aria-hidden="true">
+            <img class="doodle doodle--prints" src="assets/illustrations/footprints.svg" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== The case ===== -->
+    <section class="section case" aria-labelledby="case-title">
+      <div class="container case__grid">
+        <div class="case__story">
+          <p class="eyebrow">Chapter one</p>
+          <h2 id="case-title">The Case of the Fallen King</h2>
+          <p>
+            It happened at the royal castle in Far Far Away. The king is gone, the guests are
+            nervous, and every suspect has a perfectly good excuse.
+          </p>
+          <p>
+            You play Shrek: part ogre, part detective, entirely out of patience. Walk through the
+            castle, follow the trail, and find out who is telling the truth.
+          </p>
+        </div>
+
+        <aside class="note note--lavender note--tilt-r case__file" aria-label="Case file summary">
+          <span class="stamp" aria-hidden="true">Unsolved</span>
+          <h3>Case file no. 1</h3>
+          <dl class="label-list">
+            <div><dt>Victim</dt><dd>King Harold</dd></div>
+            <div><dt>Place</dt><dd>Far Far Away</dd></div>
+            <div><dt>Detective</dt><dd>Shrek (that&rsquo;s you)</dd></div>
+            <div><dt>Witnesses</dt><dd>Donkey, mostly</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="section steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="steps__head">
+          <p class="eyebrow">How the mystery works</p>
+          <h2 id="steps-title">Three things a good detective does</h2>
+        </div>
+        <ol class="steps__list">
+          <li class="note step">
+            <img class="step__art" src="assets/illustrations/castle.svg" alt="">
+            <span class="step__number" aria-hidden="true">1</span>
+            <h3>Explore the story</h3>
+            <p>Walk through the scenes of the castle and choose what to do next. Every choice leads somewhere new.</p>
+          </li>
+          <li class="note note--lavender step">
+            <img class="step__art" src="assets/illustrations/magnifier.svg" alt="">
+            <span class="step__number" aria-hidden="true">2</span>
+            <h3>Collect the clues</h3>
+            <p>Search for evidence and keep it in your notebook. Some clues are easy to miss.</p>
+          </li>
+          <li class="note step">
+            <img class="step__art" src="assets/illustrations/seal.svg" alt="">
+            <span class="step__number" aria-hidden="true">3</span>
+            <h3>Name the culprit</h3>
+            <p>When you are sure, accuse a suspect. Your ending depends on what you found.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Call to action ===== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cover">
+          <img class="doodle cta__reeds" src="assets/illustrations/reeds.svg" alt="" aria-hidden="true">
+          <div class="note note--notape cta__note">
+            <div>
+              <h2 id="cta-title">Ready to open the case?</h2>
+              <p>The kingdom is waiting, and the killer is still out there.</p>
+            </div>
+            <a class="btn btn--lg" id="cta-btn" href="login.html?next=game.html&amp;reason=auth"><span class="btn__label">Start the Mystery</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/page.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

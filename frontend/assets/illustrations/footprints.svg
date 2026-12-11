@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="#8A503E" stroke="#3A2F22" stroke-width="2.5" stroke-linejoin="round">
+  <g transform="translate(8 2) rotate(-14 14 22)">
+    <path d="M14 2 C6 2 3 14 6 24 C8 29 20 29 22 24 C25 14 22 2 14 2Z"/>
+    <path d="M7 33 C7 30 21 30 21 33 C21 41 7 41 7 33Z"/>
+  </g>
+  <g transform="translate(42 34) rotate(12 14 22)">
+    <path d="M14 2 C6 2 3 14 6 24 C8 29 20 29 22 24 C25 14 22 2 14 2Z"/>
+    <path d="M7 33 C7 30 21 30 21 33 C21 41 7 41 7 33Z"/>
+  </g>
+</svg>

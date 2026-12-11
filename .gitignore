@@ -225,3 +225,12 @@ __marimo__/
 
 .history/
 .vscode/
+
+.idea/
+.env
+.venv/
+__pycache__/
+*.pyc
+*.zip
+.history/
+_unused/
