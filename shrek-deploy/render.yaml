@@ -1,0 +1,39 @@
+# Render Blueprint: creates the backend and the frontend in one step.
+# PostgreSQL is hosted on Neon; its address goes into DATABASE_URL.
+services:
+  - type: web
+    name: shrek-api
+    runtime: python
+    plan: free
+    rootDir: feature-story-api
+    buildCommand: pip install -r requirements.txt
+    # Create/update tables, load the story data (safe to repeat), start the API.
+    startCommand: alembic upgrade head && python -m app.seed && python -m app.seed_investigation && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: AI_MAX_STORIES_PER_HOUR
+        value: "5"
+
+  - type: web
+    name: shrek-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: bash build.sh
+    staticPublishPath: .
+    envVars:
+      - key: API_BASE_URL
+        sync: false

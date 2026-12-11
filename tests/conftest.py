@@ -24,6 +24,8 @@ if _test_url == os.getenv("DATABASE_URL"):
 # Make the whole app use the test database during tests.
 os.environ["DATABASE_URL"] = _test_url
 
+os.environ.setdefault("SECRET_KEY", "test-secret-key-used-only-by-pytest-0123456789")
+
 
 @pytest.fixture(scope="session")
 def prepared_database():

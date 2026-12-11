@@ -7,6 +7,7 @@ from app.routers.auth import router as auth_router
 from app.routers.login import router as login_router
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.routers.login import router as login_router
 
 app = FastAPI(
     title="Shrek: Who Killed the King?",

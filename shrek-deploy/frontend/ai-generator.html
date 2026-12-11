@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Detective Stories | Shrek: Who Killed the King?</title>
+  <meta name="description" content="Describe a mystery and let the AI write a brand-new detective story for you to solve.">
+  <meta name="theme-color" content="#E9DDBF">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/favicon.svg">
+  <link rel="preload" href="assets/fonts/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/ai-generator.css">
+</head>
+<body data-page="ai-generator" data-auth="required">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <div class="page-loading" id="page-loading" role="status">
+    <div class="page-loading__box">
+      <p><span class="spinner" aria-hidden="true"></span></p>
+      Checking your detective badge&hellip;
+    </div>
+  </div>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <noscript><p class="alert alert--error">This page needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+
+      <div class="page-heading">
+        <p class="eyebrow">A brand-new mystery</p>
+        <h1>AI Detective Stories</h1>
+        <p>Describe the case you want to solve. The AI writes a complete mystery with locations, suspects and clues. Read it, or play it like the main game. The solution stays hidden until you solve the case or ask for it.</p>
+      </div>
+
+      <div class="ai-layout">
+        <section class="note ai-form-card" aria-labelledby="form-title">
+          <h2 id="form-title">Order a mystery</h2>
+
+          <form id="ai-form" class="form" novalidate>
+            <div id="form-alert" class="alert-region" aria-live="polite"></div>
+
+            <div class="field">
+              <label for="prompt">Your story idea</label>
+              <textarea class="input ai-textarea" id="prompt" name="prompt" rows="4" maxlength="500"
+                        placeholder="A poisoning at a Kazakh wedding in the mountains, everyone has a secret&hellip;"
+                        aria-describedby="prompt-hint prompt-error" required></textarea>
+              <p class="field__hint" id="prompt-hint"><span id="prompt-count">0</span> / 500 characters (at least 10)</p>
+              <p class="field__error" id="prompt-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field ai-fieldset">
+              <legend>Difficulty</legend>
+              <div class="segmented" role="radiogroup" aria-label="Difficulty">
+                <label class="segmented__option"><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+                <label class="segmented__option"><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+                <label class="segmented__option"><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="suspect-count">Number of suspects</label>
+              <select class="input input--select" id="suspect-count" name="suspect_count">
+                <option value="3">3 suspects</option>
+                <option value="4" selected>4 suspects</option>
+                <option value="5">5 suspects</option>
+                <option value="6">6 suspects</option>
+              </select>
+              <p class="field__error" id="suspect-count-error" aria-live="polite"></p>
+            </div>
+
+            <button class="btn btn--lg" id="generate-btn" type="submit"><span class="btn__label">Generate Story</span></button>
+            <p class="field__hint">Uses the free Gemini tier, so the number of stories per hour is limited.</p>
+          </form>
+        </section>
+
+        <section class="ai-output" aria-label="Your story" aria-live="polite">
+          <div id="ai-loading" class="note ai-loading" role="status" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <p id="ai-loading-text">The AI is writing your mystery&hellip;</p>
+            <p class="field__hint">This usually takes 5 to 30 seconds.</p>
+          </div>
+          <div id="story-view"></div>
+          <div id="story-empty" class="note note--dashed ai-empty">
+            <img src="assets/illustrations/scroll.svg" alt="" width="64" height="64">
+            <p>Your story will appear here. Order a new mystery, or open one you made earlier.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="ai-history" aria-labelledby="history-title">
+        <h2 id="history-title">My generated stories</h2>
+        <div id="stories-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/page.js"></script>
+  <script defer src="js/story-view.js"></script>
+  <script defer src="js/ai-generator.js"></script>
+</body>
+</html>

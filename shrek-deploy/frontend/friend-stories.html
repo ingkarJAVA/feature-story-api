@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friend's stories | Shrek: Who Killed the King?</title>
+  <meta name="description" content="Read the detective stories your friend generated.">
+  <meta name="theme-color" content="#E9DDBF">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/favicon.svg">
+  <link rel="preload" href="assets/fonts/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/ai-generator.css">
+  <link rel="stylesheet" href="css/friends.css">
+</head>
+<body data-page="friend-stories" data-auth="required">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <div class="page-loading" id="page-loading" role="status">
+    <div class="page-loading__box">
+      <p><span class="spinner" aria-hidden="true"></span></p>
+      Checking your detective badge&hellip;
+    </div>
+  </div>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <noscript><p class="alert alert--error">This page needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+      <div class="page-heading">
+        <p class="eyebrow">A friend&rsquo;s casebook</p>
+        <h1 id="fs-heading">Friend&rsquo;s stories</h1>
+        <p><a href="friends.html">Back to friends</a></p>
+      </div>
+      <div id="fs-alert" class="alert-region" aria-live="polite"></div>
+      <section aria-labelledby="fs-list-title">
+        <h2 id="fs-list-title" class="visually-hidden">Stories</h2>
+        <div id="fs-list"></div>
+      </section>
+      <div id="fs-story" class="fs-story" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/page.js"></script>
+  <script defer src="js/story-view.js"></script>
+  <script defer src="js/friend-stories.js"></script>
+</body>
+</html>
