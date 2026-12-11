@@ -5,7 +5,7 @@ services:
     name: shrek-api
     runtime: python
     plan: free
-    rootDir: feature-story-api
+    rootDir: shrek-deploy/feature-story-api   # было: feature-story-api
     buildCommand: pip install -r requirements.txt
     # Create/update tables, load the story data (safe to repeat), start the API.
     startCommand: alembic upgrade head && python -m app.seed && python -m app.seed_investigation && uvicorn app.main:app --host 0.0.0.0 --port $PORT
@@ -31,7 +31,7 @@ services:
   - type: web
     name: shrek-frontend
     runtime: static
-    rootDir: frontend
+    rootDir: shrek-deploy/frontend            # было: frontend
     buildCommand: bash build.sh
     staticPublishPath: .
     envVars:
